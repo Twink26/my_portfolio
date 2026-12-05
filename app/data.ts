@@ -15,10 +15,15 @@ export const profile = {
   intro:
     'Founder, engineer and designer. I turn ideas into products people actually use and businesses that actually make money.',
   bio: [
-    "I'm a Computer Science student who got hooked on the moment an idea becomes something real. Code is how I build, design is how I make it feel right, and business is how I make it last.",
-    'As the founder of PRINTNOAH I get to do all three at once: shipping product, shaping a brand, and learning what customers want.',
+    "I'm a Computer Science student who has always been drawn to the place where technology meets business: how a product gets built, and how it finds the people who need it. In my second year of college I started PRINTNOAH, a small printables business, and running it taught me more about customers than any class could. Since then I've worked as a technical interviewer, a program intern and a product intern, and I want to keep learning across different roles and industries. Most days you'll find me building something, writing about what I'm learning, or planning my next trip to the mountains.",
   ],
 };
+
+// Photos for the scrollable strip in "about me". Put the files in public/photos/ and list them here.
+export const photos = [
+  { src: '/Twinkle.jpg', caption: 'me, somewhere between ideas' },
+  // { src: '/photos/mountains-1.jpg', caption: 'somewhere in the hills' },
+];
 
 export const socials = [
   { name: 'GitHub', href: 'https://github.com/Twink26', handle: '@Twink26' },
@@ -41,7 +46,7 @@ export const ventures = [
     since: '2025',
     status: 'Active',
     description:
-      'My own venture, where creativity, design and entrepreneurship meet. I run it end to end: product, brand, operations and growth.',
+      "A small printables business I started in my second year of college. I've sold 5,000+ printable items and handled product, branding, operations and growth myself. Working directly with customers taught me what people actually want. This is where my entrepreneurship story starts.",
     href: '',
   },
 ];
@@ -54,8 +59,10 @@ export const stats = [
 ];
 
 export const stack = [
-  'React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB',
-  'Tailwind', 'AWS', 'Python', 'C++', 'Figma', 'Git',
+  'JavaScript / TypeScript', 'React', 'Next.js', 'Node.js & Express',
+  'Python', 'C++', 'PostgreSQL', 'MongoDB',
+  'Tailwind CSS', 'Docker', 'AWS', 'Git & GitHub',
+  'OpenAI & Claude APIs', 'Figma',
 ];
 
 export type WorkKind = 'Product' | 'Case Study' | 'Experiment';
@@ -188,6 +195,24 @@ export const work: WorkItem[] = [
 ];
 
 export const journey = [
+  {
+    period: 'Nov 2026 — Now',
+    title: 'Product Intern',
+    org: 'lumenci.ai',
+    note: 'Working on product at an AI startup.',
+  },
+  {
+    period: 'Aug 2026 — Now',
+    title: 'Program Intern',
+    org: 'Newton School of Technology',
+    note: 'Working with the programs team at Newton School of Technology.',
+  },
+  {
+    period: 'Feb — Aug 2026',
+    title: 'Technical Interviewer Intern',
+    org: 'Newton School of Technology',
+    note: "Ran technical interviews and assessed candidates' problem-solving.",
+  },
   {
     period: '2025 — Now',
     title: 'Founder',

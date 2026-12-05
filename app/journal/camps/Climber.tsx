@@ -1,6 +1,7 @@
 import { CampHeader, Rise, Topo } from '../ui';
+import PhotoStrip from '../PhotoStrip';
 import GitHubChart from '../../components/GitHubChart';
-import { journey, profile, stack, stats } from '../../data';
+import { journey, photos, profile, stack, stats } from '../../data';
 
 export default function Climber() {
   return (
@@ -9,27 +10,22 @@ export default function Climber() {
         campId="camp-3"
         title={
           <>
-            Engineer by training, <span className="display-italic text-sunset">founder</span> by instinct.
+            The person behind the <span className="display-italic text-sunset">trail.</span>
           </>
         }
       />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* portrait */}
+        {/* photos: swipe through */}
         <Rise className="relative mx-auto w-full max-w-sm lg:col-span-4" rotate={-2.5}>
-          <span className="tape -top-3 left-8 z-10 rotate-[-8deg]" />
-          <span className="tape -top-2 right-6 z-10 rotate-[10deg]" />
-          <figure className="polaroid">
-            <img src={profile.photo} alt={profile.name} className="aspect-[4/5] w-full object-cover sepia-[0.15]" />
-            <figcaption className="hand mt-3 text-2xl">me, somewhere between ideas</figcaption>
-          </figure>
+          <PhotoStrip photos={photos} />
         </Rise>
 
         {/* bio */}
         <Rise delay={0.08} className="lg:col-span-8">
-          <div className="gap-10 text-lg leading-relaxed sm:columns-2 [&>p]:mb-5 [&>p]:break-inside-avoid">
+          <div className="max-w-3xl space-y-5">
             {profile.bio.map((p, i) => (
-              <p key={i} className={i === 0 ? 'display text-2xl leading-snug font-light' : 'text-pine/80'}>
+              <p key={i} className="display text-xl leading-relaxed font-light sm:text-2xl sm:leading-relaxed">
                 {p}
               </p>
             ))}
@@ -80,10 +76,10 @@ export default function Climber() {
       {/* the trail so far */}
       <Rise className="mt-24">
         <p className="tag mb-8 text-stone">The trail so far</p>
-        <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
-          <span className="absolute top-[7px] right-0 left-0 hidden border-t-2 border-dashed border-pine/25 md:block" />
+        <ol className="relative grid gap-10 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
           {[...journey].reverse().map((j, i) => (
-            <li key={j.title + j.org} className="relative">
+            <li key={j.title + j.org} className="relative [&:last-child>.trail-line]:right-0 [&:nth-child(3n)>.trail-line]:right-0">
+              <span className="trail-line absolute top-[7px] -right-8 left-0 hidden border-t-2 border-dashed border-pine/25 md:block" />
               <span
                 className={`relative z-10 mb-5 block h-4 w-4 rotate-45 border-2 ${
                   i === journey.length - 1 ? 'border-sunset bg-sunset' : 'border-pine bg-paper'

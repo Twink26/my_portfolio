@@ -29,9 +29,7 @@ export default function ReadingRoom() {
               Long reads, <span className="display-italic">written slowly.</span>
             </>
           }
-          note="where I think out loud"
-          aside="Essays on product, AI, and now and then a detour into life. All of them live on Medium."
-        />
+          note="where I think out loud"        />
 
         {/* featured series */}
         {series.length > 0 && (

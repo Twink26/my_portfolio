@@ -22,9 +22,7 @@ export default function FieldWork() {
               Things I&apos;ve <span className="display-italic">built</span> along the way.
             </>
           }
-          note="each one taught me something about the next"
-          aside="Products and experiments, pinned in the order I'd want you to see them."
-        />
+          note="each one taught me something about the next"        />
 
         <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((w, i) => {
