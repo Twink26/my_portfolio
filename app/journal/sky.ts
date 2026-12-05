@@ -168,12 +168,12 @@ type PagePalette = {
 
 export const PAGE: Record<Phase, PagePalette> = {
   dawn: {
-    paper: '#ecdfdc', paper2: '#e3d3d2', ink: '#2c2236', stone: '#7d6f80', rule: 'rgb(44 34 54 / 0.14)',
-    moss: '#5f7a63', sunset: '#d45d3a', stars: 0.12, glow: 'rgb(246 198 158 / 0.35)',
+    paper: '#f7dfe4', paper2: '#f0cfd7', ink: '#2c2236', stone: '#806676', rule: 'rgb(44 34 54 / 0.14)',
+    moss: '#5f7a63', sunset: '#d45d3a', stars: 0.12, glow: 'rgb(246 190 170 / 0.35)',
   },
   day: {
-    paper: '#f0f1ec', paper2: '#e4e9e4', ink: '#1e2b25', stone: '#6c7670', rule: 'rgb(30 43 37 / 0.13)',
-    moss: '#5b7257', sunset: '#d9603a', stars: 0, glow: 'rgb(163 203 230 / 0.28)',
+    paper: '#e2eff9', paper2: '#d2e5f3', ink: '#1b2a38', stone: '#5d7080', rule: 'rgb(27 42 56 / 0.13)',
+    moss: '#5b7257', sunset: '#d9603a', stars: 0, glow: 'rgb(163 203 230 / 0.35)',
   },
   golden: {
     paper: '#f1dcc5', paper2: '#e8cdb2', ink: '#2e201b', stone: '#86695a', rule: 'rgb(46 32 27 / 0.14)',
