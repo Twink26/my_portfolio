@@ -1,15 +1,28 @@
-import Navbar from './components/Navbar';
-import Background from './components/background';
 import './globals.css';
+import { SKY_BOOT_SCRIPT, skyCss } from './journal/sky';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter, Instrument_Serif, JetBrains_Mono, Fraunces, Caveat } from 'next/font/google';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
+});
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['SOFT', 'opsz'],
+  variable: '--font-fraunces',
+});
+const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-jb' });
 
 export const metadata: Metadata = {
-  title: 'Twinkle Rana - Portfolio',
-  description: 'Portfolio of Twinkle Rana, a Computer Science student and full-stack developer',
+  title: 'Twinkle Rana: Field Journal',
+  description:
+    'Twinkle Rana is the founder of PRINTNOAH and a full-stack engineer and designer who builds products and businesses.',
 };
 
 export const viewport: Viewport = {
@@ -18,18 +31,19 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
-        <Background />
-        <Navbar />
-        {children}
-      </body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${instrument.variable} ${fraunces.variable} ${caveat.variable} ${mono.variable}`}
+    >
+      <head>
+        {/* pick the time of day before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: SKY_BOOT_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: skyCss() }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

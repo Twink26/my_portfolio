@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a1a"/><stop offset="1" stop-color="#070f0a"/></linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.7"><stop offset="0" stop-color="#1db954" stop-opacity="0.35"/><stop offset="1" stop-color="#1db954" stop-opacity="0"/></radialGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+<g filter="url(#sh)">
+  <rect x="60" y="60" width="680" height="480" rx="16" fill="#121212"/>
+</g>
+<rect x="60" y="60" width="680" height="44" rx="16" fill="#1a1a1a"/>
+<rect x="60" y="88" width="680" height="16" fill="#1a1a1a"/>
+<circle cx="88" cy="82" r="6" fill="#ff5f57"/><circle cx="108" cy="82" r="6" fill="#febc2e"/><circle cx="128" cy="82" r="6" fill="#28c840"/>
+<text x="400" y="87" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#8a8798">mood → playlist</text>
+
+<text x="100" y="150" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#9aa59f" letter-spacing="2">HOW ARE YOU FEELING?</text>
+<g transform="translate(100 168)"><rect width="122" height="44" rx="22" fill="#232323" stroke="#ffd166" stroke-opacity="0.6"/><text x="61" y="28" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#e6e6e6">Happy</text></g><g transform="translate(236 168)"><rect width="122" height="44" rx="22" fill="#7ad3c4" stroke="#7ad3c4" stroke-opacity="0.6"/><text x="61" y="28" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b1a16">Calm</text></g><g transform="translate(372 168)"><rect width="122" height="44" rx="22" fill="#232323" stroke="#ff7a59" stroke-opacity="0.6"/><text x="61" y="28" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#e6e6e6">Energetic</text></g><g transform="translate(508 168)"><rect width="122" height="44" rx="22" fill="#232323" stroke="#8fa2ff" stroke-opacity="0.6"/><text x="61" y="28" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#e6e6e6">Sad</text></g>
+<g transform="translate(100 250)">
+  <text x="0" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#6f7a74">1</text>
+  <rect x="30" y="6" width="40" height="40" rx="4" fill="#2f6f62"/>
+  <rect x="86" y="12" width="220" height="10" rx="5" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="86" y="30" width="120" height="8" rx="4" fill="#6f7a74"/>
+  <text x="600" y="28" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6f7a74">3:24</text>
+</g><g transform="translate(100 304)">
+  <text x="0" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#6f7a74">2</text>
+  <rect x="30" y="6" width="40" height="40" rx="4" fill="#3c5f7d"/>
+  <rect x="86" y="12" width="180" height="10" rx="5" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="86" y="30" width="100" height="8" rx="4" fill="#6f7a74"/>
+  <text x="600" y="28" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6f7a74">4:02</text>
+</g><g transform="translate(100 358)">
+  <text x="0" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#6f7a74">3</text>
+  <rect x="30" y="6" width="40" height="40" rx="4" fill="#5b4b7a"/>
+  <rect x="86" y="12" width="240" height="10" rx="5" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="86" y="30" width="140" height="8" rx="4" fill="#6f7a74"/>
+  <text x="600" y="28" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6f7a74">2:58</text>
+</g><g transform="translate(100 412)">
+  <text x="0" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#6f7a74">4</text>
+  <rect x="30" y="6" width="40" height="40" rx="4" fill="#2f6f4b"/>
+  <rect x="86" y="12" width="160" height="10" rx="5" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="86" y="30" width="90" height="8" rx="4" fill="#6f7a74"/>
+  <text x="600" y="28" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6f7a74">3:47</text>
+</g><g transform="translate(100 466)">
+  <text x="0" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#6f7a74">5</text>
+  <rect x="30" y="6" width="40" height="40" rx="4" fill="#6b5b3a"/>
+  <rect x="86" y="12" width="200" height="10" rx="5" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="86" y="30" width="110" height="8" rx="4" fill="#6f7a74"/>
+  <text x="600" y="28" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6f7a74">5:11</text>
+</g>
+<circle cx="676" cy="190" r="24" fill="#1db954"/><path d="M668 179 L687 190 L668 201 Z" fill="#000"/>
+</svg>
