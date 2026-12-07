@@ -54,6 +54,49 @@ function Bars({ color }: { color: string }) {
   );
 }
 
+/** A tiny spinning disc for the top bar: what I'm listening to, in one small circle. */
+export function RadioDot() {
+  const { loaded, track } = useNowPlaying();
+  const label = track
+    ? `${track.isPlaying ? 'Listening to' : 'Last played'}: ${track.title} · ${track.artist}`
+    : loaded
+      ? 'Nothing playing right now'
+      : 'Tuning in…';
+  const disc = (
+    <span className="group relative grid h-9 w-9 place-items-center">
+      <span
+        className="grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-current/25"
+        style={{
+          background: track?.albumArt ? undefined : 'repeating-radial-gradient(circle, #1b1b1b 0 2px, #2a2a2a 2px 3px)',
+          animation: track?.isPlaying ? 'vinyl 5s linear infinite' : undefined,
+        }}
+      >
+        {track?.albumArt ? (
+          <img src={track.albumArt} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <span className="h-2.5 w-2.5 rounded-full bg-sunset" />
+        )}
+      </span>
+      {track?.isPlaying && (
+        <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-[#1db954]" />
+      )}
+      {/* name on hover */}
+      <span className="tag pointer-events-none absolute top-full right-0 mt-2 w-max max-w-[16rem] rounded-full bg-pine px-3 py-1 text-paper opacity-0 transition-opacity group-hover:opacity-100 [text-shadow:none]">
+        {label}
+      </span>
+    </span>
+  );
+  return track ? (
+    <a href={track.url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+      {disc}
+    </a>
+  ) : (
+    <span aria-label={label} title={label}>
+      {disc}
+    </span>
+  );
+}
+
 export default function TrailRadio({ tone = 'dark', compact = false }: { tone?: 'light' | 'dark'; compact?: boolean }) {
   const { loaded, track } = useNowPlaying();
   const light = tone === 'light';

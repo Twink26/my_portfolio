@@ -13,7 +13,7 @@ export default function FieldWork() {
   const [open, setOpen] = useState(false);
   const shown = open ? work : work.slice(0, FIRST);
   return (
-    <section id="camp-2" className="relative py-28 sm:py-36">
+    <section id="camp-2" className="relative py-12 sm:py-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16">
         <CampHeader
           campId="camp-2"

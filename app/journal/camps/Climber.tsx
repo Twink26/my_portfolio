@@ -5,7 +5,7 @@ import { journey, photos, profile, stack, stats } from '../../data';
 
 export default function Climber() {
   return (
-    <section id="camp-3" className="relative mx-auto max-w-[1400px] px-5 py-28 sm:px-10 sm:py-36 lg:px-16">
+    <section id="camp-3" className="relative mx-auto max-w-[1400px] px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
       <CampHeader
         campId="camp-3"
         title={
@@ -25,7 +25,7 @@ export default function Climber() {
         <Rise delay={0.08} className="lg:col-span-8">
           <div className="max-w-3xl space-y-5">
             {profile.bio.map((p, i) => (
-              <p key={i} className="display text-xl leading-relaxed font-light sm:text-2xl sm:leading-relaxed">
+              <p key={i} className="text-xl leading-relaxed sm:text-[1.65rem] sm:leading-[1.5]">
                 {p}
               </p>
             ))}
@@ -35,7 +35,7 @@ export default function Climber() {
           <div className="mt-10 grid grid-cols-2 border-y border-rule sm:grid-cols-4">
             {stats.map((s, i) => (
               <div key={s.label} className={`py-6 ${i > 0 ? 'sm:border-l sm:border-rule sm:pl-6' : ''} ${i % 2 === 1 ? 'border-l border-rule pl-6 sm:pl-6' : ''}`}>
-                <p className="display text-5xl font-light">{s.value}</p>
+                <p className="display text-6xl font-extrabold">{s.value}</p>
                 <p className="tag mt-2 text-stone">{s.label}</p>
               </div>
             ))}
@@ -65,7 +65,7 @@ export default function Climber() {
           <ul className="grid grid-cols-2 gap-x-8">
             {stack.map((t) => (
               <li key={t} className="flex items-center gap-3 border-b border-dashed border-rule py-2.5">
-                <span className="grid h-4 w-4 place-items-center rounded-[3px] border border-moss text-[10px] text-moss">✓</span>
+                <span className="grid h-4 w-4 place-items-center rounded-[3px] border border-sunset text-[10px] text-sunset">✓</span>
                 {t}
               </li>
             ))}
@@ -86,7 +86,7 @@ export default function Climber() {
                 }`}
               />
               <p className="tag text-stone">{j.period}</p>
-              <h3 className="display mt-2 text-2xl">
+              <h3 className="display mt-2 text-3xl font-bold">
                 {j.title} <span className="display-italic text-stone">at</span> {j.org}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-pine/75">{j.note}</p>

@@ -4,7 +4,7 @@ import { platforms, posts } from '../../data';
 export default function FieldNotes() {
   const [lead, ...rest] = posts;
   return (
-    <section id="camp-4" className="relative py-28 sm:py-36">
+    <section id="camp-4" className="relative py-12 sm:py-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16">
         <CampHeader
           campId="camp-4"

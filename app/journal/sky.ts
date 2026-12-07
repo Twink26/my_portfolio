@@ -18,6 +18,7 @@ type Palette = {
   text: 'light' | 'dark';
   stars: number; // 0–1 opacity
   clouds: number;
+  snow: number; // 0–1 brightness of the snow caps
   body: { kind: 'sun' | 'moon'; x: number; y: number; color: string; glow: string } | null;
 };
 
@@ -28,6 +29,7 @@ export const PALETTES: Record<Phase, Palette> = {
     text: 'light',
     stars: 0.25,
     clouds: 0.55,
+    snow: 0.8,
     body: { kind: 'sun', x: 18, y: 62, color: '#ffd9a8', glow: 'rgba(255,190,140,0.55)' },
   },
   day: {
@@ -36,6 +38,7 @@ export const PALETTES: Record<Phase, Palette> = {
     text: 'dark',
     stars: 0,
     clouds: 0.9,
+    snow: 0.95,
     body: { kind: 'sun', x: 72, y: 16, color: '#fff7e0', glow: 'rgba(255,250,220,0.7)' },
   },
   golden: {
@@ -44,6 +47,7 @@ export const PALETTES: Record<Phase, Palette> = {
     text: 'light',
     stars: 0,
     clouds: 0.7,
+    snow: 0.82,
     body: { kind: 'sun', x: 78, y: 54, color: '#ffe0a6', glow: 'rgba(255,170,90,0.6)' },
   },
   dusk: {
@@ -52,6 +56,7 @@ export const PALETTES: Record<Phase, Palette> = {
     text: 'light',
     stars: 0.55,
     clouds: 0.4,
+    snow: 0.55,
     body: null,
   },
   night: {
@@ -60,6 +65,7 @@ export const PALETTES: Record<Phase, Palette> = {
     text: 'light',
     stars: 1,
     clouds: 0.15,
+    snow: 0.38,
     body: { kind: 'moon', x: 76, y: 18, color: '#f4f1e6', glow: 'rgba(220,225,255,0.35)' },
   },
 };
@@ -132,6 +138,123 @@ export function ridgePath(seed: number, baseY: number, height: number, peaks = 2
   return `M0,${H} L` + pts.map(([x, y]) => `${x.toFixed(1)},${Math.max(4, y).toFixed(1)}`).join(' L') + ` L${W},${H} Z`;
 }
 
+export type Range = { body: string; shade: string; snow: string };
+
+/**
+ * A sharp, faceted mountain range in a 1440 × 600 viewBox: straight-edged peaks,
+ * a shaded face on the side away from the light, optional snow caps and pine trees.
+ */
+export function mountainRange(
+  seed: number,
+  baseY: number,
+  height: number,
+  peaks: number,
+  xFrom: number,
+  xTo: number,
+  opts: { snow?: boolean; trees?: number } = {},
+): Range {
+  const r = rng(seed);
+  const W = 1440;
+  const H = 600;
+  const ITER = 3;
+  const anchors: [number, number][] = [[0, baseY + (r() - 0.3) * height * 0.25]];
+  const span = (xTo - xFrom) / peaks;
+  const peakXs = Array.from({ length: peaks }, (_, i) => W * (xFrom + span * (i + 0.5) + (r() - 0.5) * span * 0.45));
+  peakXs.forEach((x, i) => {
+    anchors.push([x, baseY - height * (0.75 + r() * 0.4)]);
+    const nx = peakXs[i + 1] ?? W;
+    anchors.push([x + (nx - x) * (0.4 + r() * 0.2), baseY - height * (0.08 + r() * 0.28)]);
+  });
+  anchors.push([W, baseY + (r() - 0.5) * height * 0.25]);
+
+  // a few rounds of small displacement keep the flanks straight and craggy, not rounded
+  let pts = anchors;
+  let disp = height * 0.1;
+  for (let iter = 0; iter < ITER; iter++) {
+    const next: [number, number][] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[i + 1];
+      next.push([x1, y1], [(x1 + x2) / 2 + (r() - 0.5) * disp * 0.4, (y1 + y2) / 2 + (r() - 0.5) * disp]);
+    }
+    next.push(pts[pts.length - 1]);
+    pts = next;
+    disp *= 0.5;
+  }
+  const step = 2 ** ITER;
+  const f = (n: number) => n.toFixed(1);
+  const line = (list: [number, number][]) => list.map(([x, y]) => `${f(x)},${f(y)}`).join(' L');
+
+  let body = `M0,${H} L${line(pts)} L${W},${H} Z`;
+  let shade = '';
+  let snow = '';
+
+  for (let k = 0; k < peaks; k++) {
+    const ai = (1 + 2 * k) * step; // apex
+    const si = (2 + 2 * k) * step; // saddle to its right
+    const li = (2 * k) * step; // saddle or edge to its left
+    const [ax, ay] = pts[ai];
+    const [sx] = pts[si];
+
+    // shaded face: right flank down to the foot, with a slightly bent crease
+    const crease = ax + (sx - ax) * (0.12 + r() * 0.12);
+    const midY = ay + (H - ay) * 0.4;
+    shade += `M${f(ax)},${f(ay)} L${line(pts.slice(ai + 1, si + 1))} L${f(sx)},${H} L${f(crease)},${H} L${f(ax + (crease - ax) * 0.35 + (r() - 0.5) * 14)},${f(midY)} Z `;
+
+    if (opts.snow) {
+      const drop = Math.min(pts[li][1], pts[si][1]) - ay;
+      const depth = drop * (0.28 + r() * 0.1);
+      const capY = ay + depth;
+      const cross = (from: number, dir: 1 | -1): [number, number][] => {
+        const out: [number, number][] = [];
+        for (let i = from; i >= 0 && i < pts.length; i += dir) {
+          const [x, y] = pts[i];
+          if (y >= capY) {
+            const [px, py] = pts[i - dir];
+            const t = (capY - py) / (y - py);
+            out.push([px + (x - px) * t, capY]);
+            break;
+          }
+          out.push([x, y]);
+        }
+        return out;
+      };
+      const left = cross(ai, -1).reverse(); // edge → apex
+      const right = cross(ai + 1, 1); // after apex → edge
+      const [lx] = left[0];
+      const [rx] = right[right.length - 1];
+      const teeth = 6;
+      const zig: [number, number][] = [];
+      for (let t = teeth - 1; t > 0; t--) {
+        const x = lx + ((rx - lx) * t) / teeth + (r() - 0.5) * 6;
+        zig.push([x, capY + (t % 2 ? -depth * (0.25 + r() * 0.2) : depth * (0.05 + r() * 0.12))]);
+      }
+      snow += `M${line([...left, ...right, ...zig])} Z `;
+    }
+  }
+
+  // pines along the ridge line, same colour as the ridge so they read as one silhouette
+  if (opts.trees) {
+    const yAt = (x: number) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i];
+        const [x2, y2] = pts[i + 1];
+        if (x >= x1 && x <= x2) return y1 + ((y2 - y1) * (x - x1)) / (x2 - x1 || 1);
+      }
+      return baseY;
+    };
+    for (let i = 0; i < opts.trees; i++) {
+      const x = r() * W;
+      const y = yAt(x) + 3;
+      const h = 14 + r() * 22;
+      const w = h * 0.42;
+      body += ` M${f(x)},${f(y - h)} L${f(x + w * 0.38)},${f(y - h * 0.55)} L${f(x + w * 0.22)},${f(y - h * 0.55)} L${f(x + w * 0.5)},${f(y - h * 0.18)} L${f(x + w * 0.3)},${f(y - h * 0.18)} L${f(x + w * 0.5)},${f(y + 4)} L${f(x - w * 0.5)},${f(y + 4)} L${f(x - w * 0.3)},${f(y - h * 0.18)} L${f(x - w * 0.5)},${f(y - h * 0.18)} L${f(x - w * 0.22)},${f(y - h * 0.55)} L${f(x - w * 0.38)},${f(y - h * 0.55)} Z`;
+    }
+  }
+
+  return { body, shade, snow };
+}
+
 /** Topographic contour rings around a point, for map textures. */
 export function contourPaths(seed: number, cx: number, cy: number, rings: number, step: number) {
   const r = rng(seed);
@@ -169,23 +292,23 @@ type PagePalette = {
 export const PAGE: Record<Phase, PagePalette> = {
   dawn: {
     paper: '#f7dfe4', paper2: '#f0cfd7', ink: '#2c2236', stone: '#806676', rule: 'rgb(44 34 54 / 0.14)',
-    moss: '#5f7a63', sunset: '#d45d3a', stars: 0.12, glow: 'rgb(246 190 170 / 0.35)',
+    moss: '#5f7a63', sunset: '#a2436a', stars: 0.12, glow: 'rgb(246 190 170 / 0.35)',
   },
   day: {
-    paper: '#e2eff9', paper2: '#d2e5f3', ink: '#1b2a38', stone: '#5d7080', rule: 'rgb(27 42 56 / 0.13)',
-    moss: '#5b7257', sunset: '#d9603a', stars: 0, glow: 'rgb(163 203 230 / 0.35)',
+    paper: '#bfd9ef', paper2: '#aacbe7', ink: '#132338', stone: '#465d75', rule: 'rgb(19 35 56 / 0.16)',
+    moss: '#5b7257', sunset: '#3056a8', stars: 0, glow: 'rgb(163 203 230 / 0.35)',
   },
   golden: {
     paper: '#f1dcc5', paper2: '#e8cdb2', ink: '#2e201b', stone: '#86695a', rule: 'rgb(46 32 27 / 0.14)',
-    moss: '#6b7a4f', sunset: '#c4501f', stars: 0, glow: 'rgb(240 150 80 / 0.32)',
+    moss: '#6b7a4f', sunset: '#7b3f61', stars: 0, glow: 'rgb(240 150 80 / 0.32)',
   },
   dusk: {
     paper: '#261b2d', paper2: '#32233a', ink: '#f3e6da', stone: '#b59fb1', rule: 'rgb(243 230 218 / 0.13)',
-    moss: '#a5bd97', sunset: '#f39a68', stars: 0.45, glow: 'rgb(234 138 106 / 0.22)',
+    moss: '#a5bd97', sunset: '#e6a5c0', stars: 0.45, glow: 'rgb(234 138 106 / 0.22)',
   },
   night: {
     paper: '#14162c', paper2: '#1c1f3b', ink: '#ece8f1', stone: '#a29fbd', rule: 'rgb(236 232 241 / 0.12)',
-    moss: '#a5bd97', sunset: '#f0875a', stars: 1, glow: 'rgb(90 100 190 / 0.18)',
+    moss: '#a5bd97', sunset: '#9ad1c0', stars: 1, glow: 'rgb(90 100 190 / 0.18)',
   },
 };
 
@@ -201,7 +324,7 @@ export function skyCss() {
       `--sky-0:${p.sky[0]}`, `--sky-1:${p.sky[1]}`, `--sky-2:${p.sky[2]}`,
       ...p.ridges.map((c, i) => `--ridge-${i}:${c}`),
       `--hero-text:${p.text === 'light' ? '#fbf6ec' : '#1e2b25'}`,
-      `--hero-stars:${p.stars}`, `--hero-clouds:${p.clouds}`,
+      `--hero-stars:${p.stars}`, `--hero-clouds:${p.clouds}`, `--hero-snow:${p.snow}`,
     ].join(';');
   };
   return [

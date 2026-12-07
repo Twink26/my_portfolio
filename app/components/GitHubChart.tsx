@@ -3,7 +3,7 @@
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
-const PAPER_COLORS = ['color-mix(in srgb, var(--color-pine) 9%, transparent)', '#4a3f6e', '#7a5f96', '#c07a92', '#f0875a'];
+const PAPER_COLORS = ['color-mix(in srgb, var(--color-pine) 9%, transparent)', '#b9cdea', '#82a3d6', '#4c72b8', '#2a4884'];
 const LEVEL_COLORS = [
   'rgb(245 239 230 / 0.06)',
   'rgb(255 106 61 / 0.30)',

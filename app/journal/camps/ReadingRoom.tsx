@@ -20,7 +20,7 @@ export default function ReadingRoom() {
   const y = useSpring(my, { stiffness: 260, damping: 28, mass: 0.6 });
 
   return (
-    <section id="reading-room" className="relative py-28 sm:py-36">
+    <section id="reading-room" className="relative py-12 sm:py-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16">
         <CampHeader
           campId="reading-room"
@@ -59,7 +59,7 @@ export default function ReadingRoom() {
                 <p className="tag text-sunset">
                   Featured series · {totalMins} min total
                 </p>
-                <h3 className="display mt-4 text-4xl leading-[0.98] font-light sm:text-6xl">
+                <h3 className="poster mt-4 text-5xl sm:text-7xl">
                   {series[0].series!.name.replace(/Starbucks$/, '')}
                   {series[0].series!.name.endsWith('Starbucks') && <span className="display-italic text-sunset">Starbucks</span>}
                 </h3>
@@ -127,7 +127,7 @@ export default function ReadingRoom() {
                   <span className="tag hidden w-24 shrink-0 text-stone sm:block">{a.date}</span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="display block text-2xl leading-tight font-light transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl">
+                    <span className="display block text-3xl leading-tight font-bold transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl">
                       {a.title}
                     </span>
                     <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-pine/70">{a.dek}</span>

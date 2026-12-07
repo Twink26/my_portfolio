@@ -50,7 +50,7 @@ export function CampHeader({
 }) {
   const camp = CAMPS.find((c) => c.id === campId)!;
   return (
-    <Rise className="mb-14 grid gap-6 sm:mb-20 lg:grid-cols-12">
+    <Rise className="mb-10 grid gap-6 sm:mb-12 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <div className="tag flex flex-wrap items-center gap-3 text-stone">
           <span className="rounded-full border border-pine/25 px-2.5 py-1 text-pine">{camp.name}</span>
@@ -58,7 +58,7 @@ export function CampHeader({
           <span className="h-px w-10 bg-pine/25" />
           <span>{camp.title}</span>
         </div>
-        <h2 className="display mt-6 text-5xl leading-[0.95] font-light sm:text-7xl">{title}</h2>
+        <h2 className="poster mt-5 text-[3.4rem] sm:text-8xl">{title}</h2>
         {note && <p className="hand mt-3 -rotate-1 text-2xl text-sunset">{note}</p>}
       </div>
       {aside && <div className="self-end leading-relaxed text-stone lg:col-span-3 lg:col-start-10">{aside}</div>}

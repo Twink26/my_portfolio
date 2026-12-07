@@ -5,7 +5,7 @@ import { dreams } from '../../data';
 
 export default function Summit() {
   return (
-    <section id="summit" className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-10 sm:py-28 lg:px-16">
+    <section id="summit" className="relative mx-auto max-w-[1400px] px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
       <CampHeader
         campId="summit"
         title={

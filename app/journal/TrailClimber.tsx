@@ -28,7 +28,7 @@ function Girl() {
         <path d="M1.5,0 L3.6,0" stroke="#7a5a44" strokeWidth="1.6" strokeLinecap="round" />
       </g>
       {/* body (jacket) */}
-      <path d="M-2.6,-16 Q0,-18 2.6,-16 L2.4,-8 L-2.4,-8 Z" fill="#f0875a" />
+      <path d="M-2.6,-16 Q0,-18 2.6,-16 L2.4,-8 L-2.4,-8 Z" fill="#c4566f" />
       {/* arm + trekking pole */}
       <g className="arm">
         <path d="M1.5,-14.5 L4.5,-10.5" style={{ stroke: 'var(--color-sunset)' }} strokeWidth="1.6" strokeLinecap="round" />
@@ -137,7 +137,7 @@ export default function TrailClimber({ progress }: { progress: MotionValue<numbe
       {/* summit flag */}
       <g transform="translate(42 18)">
         <path d="M0,0 L0,-14" stroke="currentColor" strokeWidth="1" />
-        <path className="summit-flag" d="M0,-14 L9,-11 L0,-8 Z" fill="#f0875a" />
+        <path className="summit-flag" d="M0,-14 L9,-11 L0,-8 Z" fill="#c4566f" />
       </g>
 
       <g ref={girlRef}>

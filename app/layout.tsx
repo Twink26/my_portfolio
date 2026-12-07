@@ -1,23 +1,18 @@
 import './globals.css';
 import { SKY_BOOT_SCRIPT, skyCss } from './journal/sky';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono, Fraunces, Caveat } from 'next/font/google';
+import { Big_Shoulders, Newsreader, Kalam, Martian_Mono } from 'next/font/google';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
-});
-const fraunces = Fraunces({
+// Headings: a condensed trail-sign face. Body and italics: a book serif.
+const shoulders = Big_Shoulders({ subsets: ['latin'], axes: ['opsz'], variable: '--font-shoulders' });
+const newsreader = Newsreader({
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['SOFT', 'opsz'],
-  variable: '--font-fraunces',
+  axes: ['opsz'],
+  variable: '--font-newsreader',
 });
-const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-jb' });
+const kalam = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-kalam' });
+const mono = Martian_Mono({ subsets: ['latin'], axes: ['wdth'], variable: '--font-martian' });
 
 export const metadata: Metadata = {
   title: 'Twinkle Rana: Field Journal',
@@ -36,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrument.variable} ${fraunces.variable} ${caveat.variable} ${mono.variable}`}
+      className={`${shoulders.variable} ${newsreader.variable} ${kalam.variable} ${mono.variable}`}
     >
       <head>
         {/* pick the time of day before first paint */}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import TrailClimber from './TrailClimber';
 import { CAMPS } from './ui';
+import { RadioDot } from './TrailRadio';
 
 /** Top navigation. Transparent over the sky, paper once you start climbing. */
 export function JournalNav() {
@@ -42,12 +43,15 @@ export function JournalNav() {
             </li>
           ))}
         </ul>
-        <a
-          href="#postcard"
-          className="rounded-full bg-pine px-4 py-2 text-sm text-paper transition-colors hover:bg-sunset"
-        >
-          Send a postcard
-        </a>
+        <div className="flex items-center gap-2.5">
+          <RadioDot />
+          <a
+            href="#postcard"
+            className="rounded-full bg-pine px-4 py-2 text-sm text-paper transition-colors hover:bg-sunset"
+          >
+            Send a postcard
+          </a>
+        </div>
       </nav>
     </header>
   );

@@ -2,20 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { PALETTES, PHASES, PHASE_LABEL, indiaHour, phaseForHour, ridgePath, rng, type Phase } from './sky';
+import { PALETTES, PHASES, PHASE_LABEL, indiaHour, mountainRange, phaseForHour, rng, type Phase, type Range } from './sky';
 import { profile } from '../data';
-import TrailRadio from './TrailRadio';
 
 // far → near. Tall peaks sit on the right so the text on the left stays clear.
 const RIDGES = [
-  { seed: 11, base: 330, h: 300, peaks: 3, from: 0.42, to: 0.95, speed: 0.45 },
-  { seed: 23, base: 390, h: 250, peaks: 2, from: 0.05, to: 0.9, speed: 0.35 },
-  { seed: 37, base: 440, h: 190, peaks: 2, from: 0.3, to: 0.95, speed: 0.25 },
-  { seed: 51, base: 480, h: 140, peaks: 2, from: 0.0, to: 0.7, speed: 0.15 },
-  { seed: 68, base: 515, h: 70, peaks: 1, from: 0.2, to: 0.8, speed: 0.0 }, // nearest = paper
+  { seed: 14, base: 330, h: 330, peaks: 3, from: 0.45, to: 0.98, speed: 0.45, snow: true, trees: 0 },
+  { seed: 29, base: 390, h: 260, peaks: 3, from: 0.02, to: 0.85, speed: 0.35, snow: true, trees: 0 },
+  { seed: 41, base: 440, h: 170, peaks: 3, from: 0.3, to: 1.0, speed: 0.25, snow: false, trees: 18 },
+  { seed: 57, base: 482, h: 120, peaks: 2, from: 0.0, to: 0.75, speed: 0.15, snow: false, trees: 34 },
+  { seed: 68, base: 518, h: 60, peaks: 2, from: 0.15, to: 0.9, speed: 0.0, snow: false, trees: 46 }, // nearest = paper
 ];
 
-function Ridge({ d, fill, y, delay }: { d: string; fill: string; y: MotionValue<number>; delay: number }) {
+function Ridge({ range, fill, y, delay }: { range: Range; fill: string; y: MotionValue<number>; delay: number }) {
   return (
     <motion.svg
       viewBox="0 0 1440 600"
@@ -27,7 +26,9 @@ function Ridge({ d, fill, y, delay }: { d: string; fill: string; y: MotionValue<
       transition={{ duration: 1.4, delay, ease: [0.22, 1, 0.36, 1] }}
       aria-hidden="true"
     >
-      <path d={d} style={{ fill }} />
+      <path d={range.body} style={{ fill }} />
+      {range.shade && <path d={range.shade} fill="rgb(8 10 32 / 0.2)" />}
+      {range.snow && <path d={range.snow} style={{ fill: '#fbfbff', opacity: 'var(--hero-snow)' }} />}
     </motion.svg>
   );
 }
@@ -93,7 +94,14 @@ export default function Landscape() {
   const titleY = useTransform(scrollY, (v) => v * 0.55);
   const titleOpacity = useTransform(scrollY, [0, 500], [1, 0]);
 
-  const paths = useMemo(() => RIDGES.map((r) => ridgePath(r.seed, r.base, r.h, r.peaks, r.from, r.to)), []);
+  const ranges = useMemo(
+    () => RIDGES.map((r, i) => {
+        const range = mountainRange(r.seed, r.base, r.h, r.peaks, r.from, r.to, { snow: r.snow, trees: r.trees });
+        // the nearest ridge melts into the page, so it stays flat
+        return i === RIDGES.length - 1 ? { ...range, shade: '' } : range;
+      }),
+    [],
+  );
   const stars = useMemo(() => {
     const r = rng(7);
     return Array.from({ length: 90 }, () => ({
@@ -212,14 +220,21 @@ export default function Landscape() {
 
       {/* title */}
       <motion.div
-        style={{ y: titleY, opacity: titleOpacity, color: 'var(--hero-text)', willChange: 'transform, opacity' }}
-        className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col px-5 pt-28 sm:px-10 lg:px-16"
+        style={{
+          y: titleY,
+          opacity: titleOpacity,
+          color: 'var(--hero-text)',
+          // a soft halo in the sky's own colour keeps the words readable over the peaks
+          textShadow: '0 0 14px var(--sky-1), 0 0 28px var(--sky-1)',
+          willChange: 'transform, opacity',
+        }}
+        className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col px-5 pt-24 sm:px-10 sm:pt-28 lg:px-16"
       >
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 1 }}
-          className="tag opacity-80"
+          className="tag opacity-90"
         >
           Field journal · Vol. 01 · {profile.location}
         </motion.p>
@@ -228,7 +243,7 @@ export default function Landscape() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="display mt-5 text-[clamp(3.6rem,11vw,10.5rem)] leading-[0.88] font-light"
+          className="poster mt-4 text-[clamp(3.2rem,8vw,6.75rem)] [text-shadow:none]"
         >
           Twinkle <span className="display-italic font-normal">Rana</span>
         </motion.h1>
@@ -237,30 +252,22 @@ export default function Landscape() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 1.1 }}
-          className="mt-6 max-w-xl text-lg leading-relaxed opacity-90 sm:text-xl"
+          className="mt-5 max-w-xl text-lg leading-relaxed sm:text-xl"
         >
           Founder, engineer &amp; designer, climbing toward the things that matter. This journal is the
           trail so far. <span className="display-italic">Scroll down to see how I&apos;ve climbed.</span>
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 1 }}
-          className="mt-8 flex flex-wrap items-center gap-3"
-        >
-          <TrailRadio tone={light ? 'light' : 'dark'} compact />
-        </motion.div>
       </motion.div>
 
       {/* ridges */}
-      {paths.map((d, i) => (
-        <Ridge key={i} d={d} fill={fills[i]} y={ys[i]} delay={0.1 + i * 0.12} />
+      {ranges.map((range, i) => (
+        <Ridge key={i} range={range} fill={fills[i]} y={ys[i]} delay={0.1 + i * 0.12} />
       ))}
 
       {/* live sky readout + phase switcher */}
       <div className="absolute right-5 bottom-6 z-20 flex flex-col items-end gap-2 text-pine sm:right-10 lg:right-16">
-        <p className="tag">
+        <p className="tag rounded-full bg-paper/70 px-3 py-1 backdrop-blur">
           {clock ? `${clock.label} in India` : 'India'}
           {phase && <> · {override ? `previewing ${PHASE_LABEL[phase]}` : PHASE_LABEL[phase]}</>}
         </p>
