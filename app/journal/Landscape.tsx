@@ -254,8 +254,8 @@ export default function Landscape() {
           transition={{ delay: 0.5, duration: 1.1 }}
           className="mt-5 max-w-xl text-lg leading-relaxed sm:text-xl"
         >
-          Founder, engineer &amp; designer, climbing toward the things that matter. This journal is the
-          trail so far. <span className="display-italic">Scroll down to see how I&apos;ve climbed.</span>
+          A CS undergrad who cares more about why something gets built than how. I work where technology
+          meets business. <span className="display-italic">Scroll down to see how I&apos;ve climbed.</span>
         </motion.p>
 
       </motion.div>

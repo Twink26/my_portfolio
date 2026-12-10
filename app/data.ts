@@ -15,7 +15,7 @@ export const profile = {
   intro:
     'Founder, engineer and designer. I turn ideas into products people actually use and businesses that actually make money.',
   bio: [
-    "I'm a Computer Science student who has always been drawn to the place where technology meets business: how a product gets built, and how it finds the people who need it. In my second year of college I started PRINTNOAH, a small printables business, and running it taught me more about customers than any class could. Since then I've worked as a technical interviewer, a program intern and a product intern, and I want to keep learning across different roles and industries. Most days you'll find me building something, writing about what I'm learning, or planning my next trip to the mountains.",
+    "I'm a CS undergrad who's always been more interested in why something gets built than how. I've built full-stack apps and written production code, but the problems I enjoy most sit where technology meets a business decision. I started PRINTNOAH from scratch: I figured out what people were searching for, built the store, kept fixing what wasn't converting, and grew it to 5,000+ printables sold without spending a rupee on ads. It taught me more about product thinking than any course. I follow what's being shipped in the product world out of pure curiosity, and I use AI tools every day because they make me faster, from building with the Claude API to cutting repetitive work with LLMs. Now I'm looking for work at the intersection of technology and business, where understanding both sides actually matters.",
   ],
 };
 
@@ -198,20 +198,20 @@ export const journey = [
   {
     period: 'Nov 2026 — Now',
     title: 'Product Intern',
-    org: 'lumenci.ai',
-    note: 'Working on product at an AI startup.',
+    org: 'Lumenci',
+    note: 'Working on iLumos, an AI patent-analytics platform. I evaluate LLM pipeline outputs against expert reports, benchmark Auto vs. Manual runs on accuracy, speed and cost, and turn the gaps into tickets for the team.',
   },
   {
     period: 'Aug 2026 — Now',
     title: 'Program Intern',
     org: 'Newton School of Technology',
-    note: 'Working with the programs team at Newton School of Technology.',
+    note: 'Built a Student Performance Dashboard on 84.5K+ records (Sheets → Apps Script → JSON API → UI). I analyze student data to flag at-risk students, and I automated reporting that the team used to do by hand.',
   },
   {
     period: 'Feb — Aug 2026',
     title: 'Technical Interviewer Intern',
     org: 'Newton School of Technology',
-    note: "Ran technical interviews and assessed candidates' problem-solving.",
+    note: 'Interviewed 500+ candidates on DSA, core CS and coding.',
   },
   {
     period: '2025 — Now',
