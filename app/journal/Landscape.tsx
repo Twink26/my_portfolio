@@ -254,8 +254,8 @@ export default function Landscape() {
           transition={{ delay: 0.5, duration: 1.1 }}
           className="mt-5 max-w-xl text-lg leading-relaxed sm:text-xl"
         >
-          A CS undergrad who cares more about why something gets built than how. I work where technology
-          meets business. <span className="display-italic">Scroll down to see how I&apos;ve climbed.</span>
+          Interested in product, growth, engineering and operations, and always excited to build
+          something new. <span className="display-italic">Scroll down to see how I&apos;ve climbed.</span>
         </motion.p>
 
       </motion.div>

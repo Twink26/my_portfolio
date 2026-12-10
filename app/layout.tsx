@@ -17,7 +17,7 @@ const mono = Martian_Mono({ subsets: ['latin'], axes: ['wdth'], variable: '--fon
 export const metadata: Metadata = {
   title: 'Twinkle Rana: Field Journal',
   description:
-    'Twinkle Rana is the founder of PRINTNOAH and a full-stack engineer and designer who builds products and businesses.',
+    'Twinkle Rana is a CS undergrad interested in product, growth, engineering and operations, and always excited to build something new.',
 };
 
 export const viewport: Viewport = {
